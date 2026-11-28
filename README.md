@@ -18,6 +18,24 @@ An AI-powered mental health support chatbot. Users chat with it in the browser a
 
 ---
 
+## Screenshots
+
+### Chat window
+The welcome screen, with a crisis-support banner at the top and a privacy notice.
+
+<p align="center">
+  <img src="screenshots/basic-layout-chat-window.png" alt="Chat window with crisis banner and welcome message" width="600">
+</p>
+
+### Asking for support
+A user asks for help calming their nerves before a meeting, and the bot streams back practical, supportive techniques.
+
+<p align="center">
+  <img src="screenshots/simple-query-1.png" alt="Bot responding to a request for help with pre-meeting nerves" width="600">
+</p>
+
+---
+
 ## Repository Layout
 
 This repo uses **separate branches** for each part of the project:
