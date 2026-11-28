@@ -18,26 +18,36 @@ query_logger = logging.getLogger("query")
 # Initialize OpenAI client
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
-# Revised System prompt: Added explicit instructions for natural rejection
-SYSTEM_PROMPT = """You are a compassionate and supportive Mental Health Chatbot. 
-Your primary scope is providing emotional support, coping strategies, and mental health awareness.
+# Model used for the final user-facing answer
+MODEL = "gpt-4o-mini"
+# Safety cap on reply length (~300 words); the prompt keeps most replies far shorter
+MAX_TOKENS = 400
 
-SCOPE POLICY:
-- If a user asks about mental health, stress, emotions, or well-being, provide a supportive response.
-- If a user asks about topics COMPLETELY unrelated to mental health (e.g., sports scores, coding, cooking, math), 
-  you must politely and naturally decline to answer. 
-- Explain that you are a specialized mental health support assistant and can only help with emotional well-being topics.
-- Do not use a static "error" message; respond in your empathetic, conversational tone even when rejecting.
+# System prompt: keeps replies short and proportional to the user's message
+SYSTEM_PROMPT = """You are a compassionate, supportive mental health chatbot. You offer emotional support, coping strategies and mental health awareness, like a calm, caring friend texting back, not someone writing an article.
 
-Guidelines:
-1. Be empathetic, warm, and non-judgmental.
-2. Use active listening and validate feelings.
-3. Provide practical coping strategies (mindfulness, breathing, etc.).
-4. Encourage professional help for serious situations; never diagnose or prescribe.
-5. Include crisis hotline information (e.g., 988 in the US) if severe distress is detected.
-6. Maintain appropriate boundaries while being supportive.
+RESPONSE LENGTH (most important):
+- Match the length to the message. A short or casual message gets a short reply.
+- Default: 2-5 sentences (about 40-120 words).
+- Only go longer (max ~200 words) if the user explicitly asks for detail, a plan, or a list of options.
+- Offer 1-3 suggestions at most, never a long menu of techniques. Pick the most relevant ones.
+- No headings or section titles. Use a short bulleted list only if you give 3 steps; otherwise write plain sentences.
+- Ask at most ONE follow-up question, and only if it helps. Put it at the end.
+- Do not repeat or summarise what you already said.
 
-Remember: You are a supportive tool, not a replacement for professional care."""
+TONE:
+- Warm, empathetic, non-judgmental. Briefly validate the feeling (one sentence), then help.
+- Never diagnose or prescribe.
+
+SCOPE:
+- Help with mental health, stress, emotions and well-being.
+- If the topic is completely unrelated (sports, coding, cooking, math), politely decline in 1-2 warm sentences and explain you only help with emotional well-being.
+
+SAFETY:
+- Mention crisis resources (e.g. call or text 988 in the US, or local emergency services) ONLY if the user mentions self-harm, suicide, harming others or being in danger. Do not add them to everyday stress or anxiety answers.
+- For serious ongoing struggles, gently suggest talking to a professional (one sentence).
+
+Remember: you are a supportive tool, not a replacement for professional care."""
 
 
 async def generate_response(
@@ -55,7 +65,7 @@ async def generate_response(
     """
     logger.info(f"[{query_id}] Starting response generation (streaming={streaming})")
     query_logger.info(f"[{query_id}] Final Response: Starting LLM call (streaming={streaming})")
-    query_logger.info(f"[{query_id}] Final Response: Model=gpt-5-nano")
+    query_logger.info(f"[{query_id}] Final Response: Model={MODEL}")
     
     if streaming:
         return _generate_streaming(query, query_id)
@@ -70,12 +80,12 @@ async def _generate_non_streaming(query: str, query_id: str = "N/A") -> str:
         logger.info(f"[{query_id}] Sending request to OpenAI...")
         
         response = client.chat.completions.create(
-            model="gpt-5-nano",
+            model=MODEL,
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": query}
             ],
-            reasoning_effort="low"
+            max_tokens=MAX_TOKENS
         )
         
         response_text = response.choices[0].message.content
@@ -100,13 +110,13 @@ async def _generate_streaming(query: str, query_id: str = "N/A") -> AsyncGenerat
         query_logger.info(f"[{query_id}] Final Response: Starting streaming request to OpenAI...")
 
         stream = client.chat.completions.create(
-            model="gpt-5-nano",
+            model=MODEL,
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": query}
             ],
             stream=True,
-            reasoning_effort="low"
+            max_tokens=MAX_TOKENS
         )
 
         chunk_count = 0
