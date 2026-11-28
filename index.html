@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mental Health Support Chatbot - A safe space for mental wellness guidance">
+    <title>Mental Health Support Chatbot</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts - Inter for clean, friendly typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Crisis Disclaimer Banner -->
+        <aside class="crisis-banner" role="alert" aria-label="Crisis information">
+            <div class="crisis-content">
+                <span class="crisis-icon" aria-hidden="true">&#9888;</span>
+                <div class="crisis-text">
+                    <strong>If you're experiencing a mental health emergency or crisis:</strong>
+                    <ul>
+                        <li>Call emergency services <strong>(911)</strong> immediately</li>
+                        <li>Contact the National Suicide Prevention Lifeline: <strong>988</strong></li>
+                        <li>Visit your nearest emergency room</li>
+                    </ul>
+                    <p class="crisis-disclaimer">This chatbot provides information and support but is not a substitute for professional mental health care.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Container -->
+        <main class="chat-container">
+            <!-- Chat Header -->
+            <header class="chat-header">
+                <div class="header-content">
+                    <div class="bot-identity">
+                        <div class="bot-avatar" aria-hidden="true">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="currentColor"/>
+                                <path d="M12 6C10.9 6 10 6.9 10 8C10 9.1 10.9 10 12 10C13.1 10 14 9.1 14 8C14 6.9 13.1 6 12 6Z" fill="currentColor"/>
+                                <path d="M12 12C9.79 12 8 13.79 8 16H16C16 13.79 14.21 12 12 12Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="bot-info">
+                            <h1>Mental Health Support</h1>
+                            <span class="bot-status" id="botStatus">Ready to help</span>
+                        </div>
+                    </div>
+                    <div class="privacy-badge" aria-label="Privacy notice">
+                        <span class="privacy-icon" aria-hidden="true">&#128274;</span>
+                        <span class="privacy-text">Conversations are private</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Chat Messages Area -->
+            <section class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-label="Chat conversation">
+                <!-- Welcome Message -->
+                <article class="message bot-message welcome-message" aria-label="Welcome message from bot">
+                    <div class="message-avatar" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-text">
+                            <p><strong>Welcome!</strong> I'm here to provide mental health support and guidance.</p>
+                            <p>Feel free to ask questions about:</p>
+                            <ul>
+                                <li>Stress and anxiety management</li>
+                                <li>Coping strategies</li>
+                                <li>Mental wellness tips</li>
+                                <li>Understanding emotions</li>
+                                <li>Building healthy habits</li>
+                            </ul>
+                            <p>How can I help you today?</p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Chat Input Area -->
+            <footer class="chat-input-area">
+                <form class="input-form" id="chatForm" aria-label="Send a message">
+                    <div class="input-wrapper">
+                        <label for="userInput" class="visually-hidden">Type your message</label>
+                        <textarea
+                            id="userInput"
+                            class="message-input"
+                            placeholder="Type your message here..."
+                            rows="1"
+                            aria-label="Message input"
+                            aria-describedby="inputHint"
+                        ></textarea>
+                        <span id="inputHint" class="visually-hidden">Press Enter to send or Shift+Enter for new line</span>
+                    </div>
+                    <button
+                        type="submit"
+                        class="send-button"
+                        id="sendButton"
+                        aria-label="Send message"
+                    >
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21Z" fill="currentColor"/>
+                        </svg>
+                        <span class="button-text">Send</span>
+                    </button>
+                </form>
+                <p class="input-hint">Press <kbd>Enter</kbd> to send, <kbd>Shift + Enter</kbd> for new line</p>
+            </footer>
+        </main>
+
+        <!-- Privacy Notice Footer -->
+        <footer class="privacy-footer">
+            <p>
+                <span aria-hidden="true">&#128274;</span>
+                Your conversations are private. Personal information is automatically protected.
+            </p>
+        </footer>
+    </div>
+
+    <!-- Error Toast Container -->
+    <div id="errorToast" class="error-toast" role="alert" aria-live="assertive" hidden>
+        <div class="toast-content">
+            <span class="toast-icon" aria-hidden="true">&#9888;</span>
+            <span class="toast-message" id="errorMessage"></span>
+            <button class="toast-close" id="closeToast" aria-label="Close error message">&times;</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
