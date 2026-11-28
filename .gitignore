@@ -1,0 +1,14 @@
+# Environment variables / secrets
+.env
+
+# Frontend has its own repo/branch (see frontend/.gitignore)
+frontend/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local log files (including rotated backups like app.log.1)
+logs/
+*.log
+*.log.*
